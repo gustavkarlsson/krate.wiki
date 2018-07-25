@@ -1,5 +1,24 @@
 Let's create a very simple application with a counter. The counter starts at 100 and using two buttons we can count it down towards 0. At any time it can also be reset back to 100 using a third button.
 
+```
++-----------------------------+
+|                             |
+|         Count: 100          |
+|                             |
+|                             |
+|   +---------------------+   |
+|   | Count down a little |   |
+|   +---------------------+   |
+|   +---------------------+   |
+|   |  Count down a lot   |   |
+|   +---------------------+   |
+|   +---------------------+   |
+|   |        Reset        |   |
+|   +---------------------+   |
+|                             |
++-----------------------------+
+```
+
 **State**
 
 The state is a simple data class with a count property. Note that it is immutable.
