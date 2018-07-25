@@ -1,6 +1,4 @@
-Let's create a very simple application with a counter.
-The counter starts at 100 and using buttons we can count it down towards 0.
-At any time it can also be reset back to 100.
+Let's create a very simple application with a counter. The counter starts at 100 and using two buttons we can count it down towards 0. At any time it can also be reset back to 100 using a third button.
 
 **State**
 
@@ -11,8 +9,7 @@ data class State(val count: Int)
 
 **Commands**
 
-For the commands, we define a single parent class and two subclasses,
-one for resetting the counter and one for counting down.
+For the commands, we define a single base class and two sub classes, one for resetting the counter and one for counting down.
 ```kotlin
 sealed class Command {
     object Reset : Command()
@@ -22,8 +19,7 @@ sealed class Command {
 
 **Results**
 
-The results are created similarly to the commands and contain all the information necessary to create a new state state.
-One sets the count to a specific value, and the other adjusts it by some amount.
+The results are created similarly to the commands and contain all the information necessary to produce a new state. One result has a new count value to replace the old value, and the other one adjusts the current value by some amount.
 ```kotlin
 sealed class Result {
     data class NewCount(val newCount: Int) : Result()
@@ -39,12 +35,12 @@ val store = buildStore<State, Command, Result> {
     
     setInitialState(State(100))
     
-    // Transformers
+    // Transformers go here
     
-    // Reducers
+    // Reducers go here
 }
 ```
-We also initialize the state with the counter set to 100.
+We initialize the state with the counter set to 100.
 
 **Transformers**
 
@@ -52,25 +48,22 @@ We will need two transformers. The first one handles resets:
 
 ```kotlin
 transformByType<Command.Reset> {
-    map { Result.NewCount(100) }
+    this.map { Result.NewCount(100) }
 }
 ```
 
-The transformer is a lambda with a receiver type of `Observable<Command.Reset>`.
-The body transforms the commands into results using the RxJava `map` operator.
-In this case, every command generates exactly one result, but using operators such as `flatMap` we could asynchronously
-generate any number of results.
+The transformer is a lambda with a receiver type of `Observable<Command.Reset>`. The body transforms the commands into results using the RxJava `map` operator. In this case, every command generates exactly one result, but using operators such as `flatMap` we could asynchronously generate any number of results.
 
 The second transformer is a bit more complex and uses data from each command to generate results:
 ```kotlin
 transformByType<Command.CountDown> {
-    map { it.amount }
+    this.map { it.amount }
         .filter { it > 0 }
         .map { Result.AdjustCount(-it) }
 }
 ```
 
-Here we also see a filter preventing the countdown from going up by ignoring non-positive commands.
+Here we also see a filter enforcing that the countdown goes down by ignoring non-positive commands.
 
 **Reducers**
 
@@ -84,8 +77,7 @@ reduceByType<Result.NewCount> { _, result ->
 
 The first parameter (state) is ignored here because we don't care about the previous state when setting a new count.
 
-For our second reducer, we will use the existing state to generate the new state
-(with a safeguard to avoid negative numbers):
+For our second reducer, we will use the existing state to generate the new state (with a safeguard to avoid negative numbers):
 
 ```kotlin
 reduceByType<Result.AdjustCount> { state, result ->
@@ -115,5 +107,4 @@ resetButton.setOnClickListener {
 }
 ```
 
-After starting the store, we can add as many subscribers as we wish. They will initially get the current state,
-and then all state updates that follow.
+We can add as many subscribers as we wish. They will initially get the current state, and then all state updates that follow.
