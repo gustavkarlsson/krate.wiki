@@ -111,7 +111,7 @@ Now that we've built the store, we can start using it!
 ```kotlin
 // Subscribe to state updates and render the view
 store.states.subscribe { state ->
-    render(state)
+    countLabel.text = state.count.toString()
 }
 
 // Bind events to commands
