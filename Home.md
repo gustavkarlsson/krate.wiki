@@ -29,3 +29,5 @@ A reducer is a function that takes 2 arguments: The current state and a result o
 ### Store
 
 This is where everything comes together. The store takes commands as input and outputs a stream of state updates. It's created with an initial state and a set of transformers and reducers. It then takes care of routing incoming commands to transformers, results to reducers, and state updates to its subscribers.
+
+[[/images/component-flow.png|Component flow]]
