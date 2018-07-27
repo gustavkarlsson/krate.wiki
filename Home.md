@@ -22,6 +22,8 @@ Transformers handle the business logic of the application, making sure that each
 
 Transformers also have access to the current state. This can be useful for preventing multiple overlapping network requests or figuring out out what data to load next.
 
+Read more about transformers in [[Writing transformers]]
+
 ### Reducers
 
 A reducer is a function that takes 2 arguments: The current state and a result of some given type, and generates a new state from that. All reducers run sequentially to guarantee that the state is updated in a predictable manner.
