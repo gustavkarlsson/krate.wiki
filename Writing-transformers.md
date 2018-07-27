@@ -8,8 +8,7 @@ The lambda argument you provide has a receiver type of `Observable<Command>` ("t
 Here are some examples of different use cases and what their transformers could look like.
 
 ### Enable a setting
-This is a very simple example where we just want to change the state immediately.
-We use `transformByType` to select only one type of commands and map the stream of commands (`this`) to the intended results.
+The first example demonstrates how a setting can be enabled from a command.
 ```kotlin
 transformByType<Command.EnableNotifications> {
     this.map {
@@ -17,10 +16,10 @@ transformByType<Command.EnableNotifications> {
     }
 }
 ```
+We use `transformByType` to select only one type of commands and map the stream of commands to the intended results. Each command immediately yields exactly one result and the result is always the same.
 
 ### Toggle a setting
-This example is similar to the previous, but we use the current state to determine the result.
-The current state is always available by invoking the function argument of the lambda.
+This example is similar to the last one but toggles the current state instead of setting it to a specified value.
 ```kotlin
 transformByType<Command.ToggleNotifications> { getState ->
     this.map {
@@ -29,3 +28,4 @@ transformByType<Command.ToggleNotifications> { getState ->
     }
 }
 ```
+We get the current state to determine its setting and invert the value in the result.
