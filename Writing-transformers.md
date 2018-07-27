@@ -1,8 +1,8 @@
 Transformers handle your apps business logic by turning commands into results. A single command can yield any number of results depending on the use case.
 
-There are two functions available for creating transformers, `transform` will accept all commands and leaves it up to the implementer to figure out the actual command, while `transformByType` takes a type argument and will automatically filter and cast commands to the specified type.
+There are two functions available for creating transformers, `transform` will accept all commands and leaves it up to the implementer to figure out the actual command, while `transformByType` takes a type argument and automatically filters and casts commands to the specified type.
 
-The lambda argument you provide has a receiver type of `Observable<Command>` ("this" will refer to the observable) and takes as a second argument a function to access the current state (`() -> State`). Accessing the state is of course optional but can sometimes come in handy.
+The lambda argument you provide has a receiver type of `Observable<Command>` (meaning "this" refers to the observable) and takes as a second argument a function to access the current state (`() -> State`). The lambda must return an `Observable<Result>`.
 
 ## Examples
 Here are some examples of different use cases and what their transformers could look like.
@@ -29,3 +29,19 @@ transformByType<Command.ToggleNotifications> { getState ->
 }
 ```
 We get the current state to determine its setting and invert the value in the result.
+
+### Post a tweet
+In this example, we will make an asynchronous call (using an Rx Single) which can result in either a success or a failure.
+```kotlin
+transformByType<Command.PostTweet> {
+    this.flatMapSingle { command ->
+        twitterApi.postTweet(command.text)
+            .map {
+                Result.TweetPosted
+            }
+            .onErrorReturn { throwable ->
+                Result.TweetError(throwable.message)
+            }
+    }
+}
+```
