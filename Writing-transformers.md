@@ -45,3 +45,4 @@ transformByType<Command.PostTweet> {
     }
 }
 ```
+The use of `flatMapSingle` allows us to work with the Rx based `twitterApi` and if the call fails, we pass a `Result.TweetError` instead of a `Result.TweetPosted`.
