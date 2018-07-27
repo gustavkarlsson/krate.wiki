@@ -2,7 +2,7 @@ Transformers handle your apps business logic by turning commands into results. A
 
 There are two functions available for creating transformers, `transform` will accept all commands and leaves it up to the implementer to figure out the actual command, while `transformByType` takes a type argument and automatically filters and casts commands to the specified type.
 
-The lambda argument you provide has a receiver type of `Observable<Command>` (meaning "this" refers to the observable) and takes as a second argument a function to access the current state (`() -> State`). The lambda must return an `Observable<Result>`.
+The lambda argument you provide has a receiver type of `Observable<Command>` (meaning "this" refers to the observable) and takes as a second argument a function to access the current state `() -> State`. The lambda must return an `Observable<Result>`.
 
 ## Examples
 Here are some examples of different use cases and what their transformers could look like.
