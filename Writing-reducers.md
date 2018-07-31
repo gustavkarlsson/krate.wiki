@@ -18,8 +18,18 @@ Since `state` is a data class, we can use `copy` to easily create a new state wi
 
 ### Logging out a user
 ```kotlin
-reduceByType<Result.LoggedOutUser> { state, _ ->
+reduceByType<Result.LoggedOut> { state, _ ->
     state.copy(user = null)
 }
 ```
 The result doesn't contain any data. The type itself tells us all we need to know.
+
+### Updating the users email address
+```kotlin
+reduceByType<Result.EmailChanged> { state, result ->
+    val currentUser = requireNotNull(state.user) { "Cannot update email of a null user" }
+    val newUser = currentUser.copy(email = result.email)
+    state.copy(user = newUser)
+}
+```
+Here, we go one level deeper to "change" the user. Since the user property can technically be null, an exception can be thrown. A "safer" alternative to this approach would be to ignore null users and just return the old state in those situations (just don't forget to log the error!).
