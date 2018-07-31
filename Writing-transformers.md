@@ -42,7 +42,8 @@ transformByType<Command.PostTweet> {
             .onErrorReturn { throwable ->
                 Result.TweetError(throwable.message)
             }
+            .startWith(Result.PostingTweet)
     }
 }
 ```
-The use of `flatMapSingle` allows us to work with the Rx based `twitterApi` and if the call fails, we pass a `Result.TweetError` instead of a `Result.TweetPosted`.
+The use of `flatMapSingle` allows us to work with the made up Rx-based  `twitterApi` and if the call fails, we pass a `Result.TweetError` instead of a `Result.TweetPosted`. We also send off an `Result.PostingTweet` result before each request. This result will modify the state to indicate that a tweet is being posted, and the GUI can react by showing a progress indicator.
