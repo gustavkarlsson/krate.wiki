@@ -1,4 +1,4 @@
-Reducers maintain the state of the app by monitoring responses and turning them into new states. For example: When a database has been queried for data, the resulting data could be added to the state so that it can be rendered. Since reducers always run in a predictable sequence, application state can always be kept "under control".
+Reducers maintain the state of the app by monitoring responses and turning them into new states. Since reducers always run in a predictable sequence, application state can always be kept "under control".
 
 Just like with transformers, reducers can be added using two functions: `reduce` will get all results and leaves it up to the implementer to figure out what to do with them, while `reduceByType` takes a type parameter that automatically filters and casts results to the specified type.
 
@@ -7,6 +7,7 @@ The recommended approach is using `reduceByType`, as this keeps the reducers sma
 ## Examples
 Here are some examples of different use cases and what their reducers could look like.
 
+### Adding loaded tweets to a list
 ```kotlin
 reduceByType<Result.LoadedTweets> { state, result ->
     val allTweets = state.tweets + result.tweets
@@ -14,3 +15,11 @@ reduceByType<Result.LoadedTweets> { state, result ->
 }
 ```
 Since `state` is a data class, we can use `copy` to easily create a new state with all properties intact except for the one we want to change.
+
+### Logging out a user
+```kotlin
+reduceByType<Result.LoggedOutUser> { state, _ ->
+    state.copy(user = null)
+}
+```
+The result doesn't contain any data. The type itself tells us all we need to know.
