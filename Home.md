@@ -1,6 +1,8 @@
-Krate consists of a few components:
+Krate consists of a few components, all working together in a cycle:
 
-### State
+[[/images/component-flow.png|Component flow]]
+
+### States
 
 A state is an immutable object that represents your application state. The contents are not limited
 to application data, but can also include things such as ongoing network requests or unprocessed error messages.
@@ -44,5 +46,3 @@ The store is where everything comes together. The store takes commands as input 
 an observable stream of states. It's created with an initial state and a set of transformers and reducers.
 It then takes care of routing incoming commands to transformers, results to reducers,
 and state updates to its subscribers.
-
-[[/images/component-flow.png|Component flow]]
