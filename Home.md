@@ -22,16 +22,22 @@ Transformers handle the business logic of the application, making sure that each
 
 Transformers also have access to the current state. This can be useful for preventing multiple overlapping network requests or figuring out out what data to load next.
 
-Read more about transformers in [[Transformers]]
+More about [[Transformers]]
 
 ### Reducers
 
 A reducer is a function that takes 2 arguments: The current state and a result of some given type, and generates a new state from that. All reducers run sequentially to guarantee that the state is updated in a predictable manner.
 
-Read more about reducers in [[Reducers]]
+More about [[Reducers]]
 
 ### Store
 
 This is where everything comes together. The store takes commands as input and outputs a stream of state updates. It's created with an initial state and a set of transformers and reducers. It then takes care of routing incoming commands to transformers, results to reducers, and state updates to its subscribers.
+
+### Watchers
+
+Watchers are side-effects that don't impact the state of the application. Perfect for logging and analytics.
+
+More about [[Watchers]]
 
 [[/images/component-flow.png|Component flow]]
