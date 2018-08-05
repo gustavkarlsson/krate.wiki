@@ -1,6 +1,6 @@
 Transformers handle your apps processes by turning commands into results. A single command can yield any number of results depending on the use case.
 
-Transformers are typically implemented as lambdas that take a `Observable<Command>` and returns a `Observable<Result>`.
+Transformers are defined in the `commands` block in the builder DSL and are typically implemented as lambdas that take a `Observable<Command>` and returns a `Observable<Result>`.
 
 There are a few functions available for creating transformers, `transformAll` will accept all commands and leaves it up to the implementer to figure out the actual command, while `transform` takes a type argument and automatically filters and casts commands to the specified type.
 
