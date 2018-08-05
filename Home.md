@@ -1,5 +1,3 @@
-# What is Krate?
-
 Krate is a reactive state management library for Kotlin and RxJava.
 The goal of the project is to help developers to build reactive applications using best practices
 without the boilerplate.
