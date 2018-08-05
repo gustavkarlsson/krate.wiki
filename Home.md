@@ -61,3 +61,5 @@ and outputs an observable stream of states.
 It's created using a builder DSL with an initial state and a set of transformers and reducers.
 It then takes care of routing incoming commands to transformers, results to reducers,
 and state updates to its subscribers.
+
+More about the [[Store]]
