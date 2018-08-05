@@ -1,8 +1,10 @@
-Transformers handle your apps business logic by turning commands into results. A single command can yield any number of results depending on the use case.
+Transformers handle your apps processes by turning commands into results. A single command can yield any number of results depending on the use case.
 
-There are two functions available for creating transformers, `transform` will accept all commands and leaves it up to the implementer to figure out the actual command, while `transformByType` takes a type argument and automatically filters and casts commands to the specified type.
+Transformers are typically implemented as lambdas that take a `Observable<Command>` and returns a `Observable<Result>`.
 
-The lambda argument you provide has a receiver type of `Observable<Command>` (meaning "this" refers to the observable) and takes as a second argument a function to access the current state `() -> State`. The lambda must return an `Observable<Result>`.
+There are a few functions available for creating transformers, `transformAll` will accept all commands and leaves it up to the implementer to figure out the actual command, while `transform` takes a type argument and automatically filters and casts commands to the specified type.
+
+There are also two "state aware" versions named `transformAllWithState` and `transformWithState` which come with a second argument `getState` which can be invoked to access the current state of the store at any time.
 
 ## Examples
 Here are some examples of different use cases and what their transformers could look like.
@@ -10,19 +12,19 @@ Here are some examples of different use cases and what their transformers could 
 ### Enable a setting
 The first example demonstrates how a setting can be enabled from a command.
 ```kotlin
-transformByType<Command.EnableNotifications> {
-    this.map {
+transform<Command.EnableNotifications> { commands ->
+    commands.map {
         Result.SettingChanged("notifications", true)
     }
 }
 ```
-We use `transformByType` to select only one type of commands and map the stream of commands to the intended results. Each command immediately yields exactly one result and the result is always the same.
+We use `transform` to select only one type of commands and map the stream of commands to the intended results. Each command immediately yields exactly one result and the result is always the same.
 
 ### Toggle a setting
 This example is similar to the last one but toggles the current state instead of setting it to a specified value.
 ```kotlin
-transformByType<Command.ToggleNotifications> { getState ->
-    this.map {
+transformWithState<Command.ToggleNotifications> { commands, getState ->
+    commands.map {
         val oldValue = getState().settings["notifications"]
         Result.SettingChanged("notifications", !oldValue)
     }
@@ -33,8 +35,8 @@ We get the current state to determine its setting and invert the value in the re
 ### Post a tweet
 In this example, we will make an asynchronous call (using an Rx Single) which can result in either a success or a failure.
 ```kotlin
-transformByType<Command.PostTweet> {
-    this.flatMapSingle { command ->
+transform<Command.PostTweet> { commands ->
+    commands.flatMapSingle { command ->
         twitterApi.postTweet(command.text)
             .map {
                 Result.TweetPosted
