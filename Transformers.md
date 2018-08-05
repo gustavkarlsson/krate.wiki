@@ -13,9 +13,12 @@ Here are some examples of different use cases and what their transformers could 
 ### Enable a setting
 The first example demonstrates how a setting can be enabled from a command.
 ```kotlin
-transform<Command.EnableNotifications> { commands ->
-    commands.map {
-        Result.SettingChanged("notifications", true)
+commands {
+    // ...
+    transform<Command.EnableNotifications> { commands ->
+        commands.map {
+            Result.SettingChanged("notifications", true)
+        }
     }
 }
 ```
@@ -24,10 +27,13 @@ We use `transform` to select only one type of commands and map the stream of com
 ### Toggle a setting
 This example is similar to the last one but toggles the current state instead of setting it to a specified value.
 ```kotlin
-transformWithState<Command.ToggleNotifications> { commands, getState ->
-    commands.map {
-        val oldValue = getState().settings["notifications"]
-        Result.SettingChanged("notifications", !oldValue)
+commands {
+    // ...
+    transformWithState<Command.ToggleNotifications> { commands, getState ->
+        commands.map {
+            val oldValue = getState().settings["notifications"]
+            Result.SettingChanged("notifications", !oldValue)
+        }
     }
 }
 ```
@@ -36,16 +42,19 @@ We get the current state to determine its setting and invert the value in the re
 ### Post a tweet
 In this example, we will make an asynchronous call (using an Rx Single) which can result in either a success or a failure.
 ```kotlin
-transform<Command.PostTweet> { commands ->
-    commands.flatMapSingle { command ->
-        twitterApi.postTweet(command.text)
-            .map {
-                Result.TweetPosted
-            }
-            .onErrorReturn { throwable ->
-                Result.TweetError(throwable.message)
-            }
-            .startWith(Result.PostingTweet)
+commands {
+    // ...
+    transform<Command.PostTweet> { commands ->
+        commands.flatMapSingle { command ->
+            twitterApi.postTweet(command.text)
+                .map {
+                    Result.TweetPosted
+                }
+                .onErrorReturn { throwable ->
+                    Result.TweetError(throwable.message)
+                }
+                .startWith(Result.PostingTweet)
+        }
     }
 }
 ```
