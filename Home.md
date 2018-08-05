@@ -9,7 +9,7 @@ and a continuous stream of of state updates can be observed on the other end.
 
 Krate consists of a few components:
 
-### States
+### State
 
 A state is an immutable object that represents your application state at some point in time.
 Because the state is immutable, any "change" to state must generate a new state object.
