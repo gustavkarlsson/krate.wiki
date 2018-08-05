@@ -22,11 +22,15 @@ A command is an object that represents something the app should do,
 such as posting a tweet or toggling a setting.
 It typically originates from some user action such as typed text or a button press.
 
+More about [[Commands]]
+
 ### Results
 
 A result is an object that represents the outcome of a command.
 When a command is executed it can generate any number of results.
 Multiple results can be used to indicate progress of a long-running command.
+
+More about [[Results]]
 
 ### Transformers
 
