@@ -1,16 +1,30 @@
-Watchers are side effects that can read but not influence components of the store (**commands**, **results** and **states**). Typical use cases for watchers include logging and analytics.
+Interceptors are functions that change the store in very powerful ways by intercepting either **commands**,
+**results** or **states**. They take an `Observable<T>` and must return the same.
+Interceptors run in the order they are added.
 
-Watchers can be added in any of the `commands`, `results`, `states` or `errors` blocks.
+The Krate DSL contains convenience functions for creating a special type of interceptors called watchers.
+Watchers are functions that can read elements from the stream without modifying it.
+Typical use cases include logging and analytics.
 
 ## Examples
-Here are a few examples of different types of watchers.
+Here are a few examples of interceptors.
 
-### Log all commands
+### Prevent identical subsequent states
 ```kotlin
-commands {
+states {
     // ...
-    watchAll {
-        logger.debug(it)
+    intercept { states ->
+        states.distinctUntilChanged()
+    }
+}
+```
+
+### Log all state changes
+```kotlin
+states {
+    // ...
+    watchAll { state ->
+        logger.debug(state)
     }
 }
 ```
