@@ -84,7 +84,7 @@ transform<Command.Reset> { commands ->
 }
 ```
 
-The transformer is a lambda of type `(Observable<Command.Reset>) -> Observable<Result>` and
+The transformer is a lambda of type `(Flowable<Command.Reset>) -> Flowable<Result>` and
 transforms commands of the given type into results using the RxJava `map` operator.
 In this case, every command generates exactly one result but using operators such as `flatMap`
 we could asynchronously generate any number of results.

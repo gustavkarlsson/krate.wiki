@@ -1,5 +1,5 @@
 Interceptors are functions that change the store in very powerful ways by intercepting either **commands**,
-**results** or **states**. They take an `Observable<T>` and must return the same.
+**results** or **states**. They take a `Flowable<T>` and must return the same.
 Interceptors run in the order they are added.
 
 The Krate DSL contains convenience functions for creating a special type of interceptors called watchers.
