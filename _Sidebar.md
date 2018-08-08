@@ -5,6 +5,6 @@
   * [[Results]]
   * [[Transformers]]
   * [[Reducers]]
-  * [[Watchers]]
+  * [[Interceptors]]
   * [[Store]]
 * [[A simple example]]
