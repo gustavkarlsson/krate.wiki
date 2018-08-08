@@ -47,12 +47,12 @@ Reducers run sequentially to guarantee that the state is updated in a predictabl
 
 More about [[Reducers]]
 
-### Watchers
+### Interceptors
 
-Watchers are side-effects that don't impact the state of the application.
-They are perfect for logging and analytics.
+Interceptors can be used to change the behavior of the store at different points.
+The Krate DSL comes with built-in functions for creating interceptors that only observe values (watchers)
 
-More about [[Watchers]]
+More about [[Interceptors]]
 
 ### Store
 
