@@ -7,7 +7,7 @@ This class should include everything needed to render the app, such as:
 
 It's a good idea to design the state as a Kotlin data class with defaults for all fields.
 
-## Examples
+## Example
 
 Here is an example state class for a made up twitter app:
 
