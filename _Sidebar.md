@@ -1,5 +1,5 @@
 * [[Home]]
-* **Components**
+* Components
   * [[State]]
   * [[Commands]]
   * [[Results]]
