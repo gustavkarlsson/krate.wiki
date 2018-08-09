@@ -36,7 +36,7 @@ data class LoadingMoreFailed(val message: String) : Result()
 
 ```
 
-As you can see, these results have a strong connection to their respective commands.
+If you compare these results to the examples in [[Commands]] you can see that they are related.
 For example: A `Post` can first result in `Posting` followed by either `Posted` or `PostingFailed`.
 That way, the state can update progress indicators and display success or error notifications
 to track the progress.
