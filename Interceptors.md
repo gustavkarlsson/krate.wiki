@@ -2,7 +2,7 @@ Interceptors are functions that change the store in very powerful ways by interc
 **results** or **states**. They take a `Flowable<T>` and must return the same.
 Interceptors run in the order they are added.
 
-The Krate DSL contains convenience functions for creating a special type of interceptors called watchers.
+The Krate DSL contains convenience functions for creating a special type of interceptors called a *watcher*.
 Watchers are functions that can read elements from the stream without modifying it.
 Typical use cases include logging and analytics.
 
