@@ -34,7 +34,7 @@ states {
 results {
     // ...
     watch<Result.PostedTweet> {
-        analytics.log("posted_tweet")
+        analytics.record("posted_tweet")
     }
 }
 ```
