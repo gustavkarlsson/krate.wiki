@@ -14,7 +14,7 @@ Here are some examples of commands in a made up twitter app:
 ```kotlin
 sealed class Command
 
-data class LogIn(val user: String, val password: String) : Command()
+data class LogIn(val username: String, val password: String) : Command()
 
 object LogOut : Command()
 
