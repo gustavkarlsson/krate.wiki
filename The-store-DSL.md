@@ -81,7 +81,7 @@ results {
 At least one reducer is required for the store to function.
 
 ## States
-The states block handles everything regarding the [[state]],
+The `states` block handles everything regarding the [[state]],
 most importantly setting the initial state of the [[store]].
 Here are all function that can be called in the block:
 
