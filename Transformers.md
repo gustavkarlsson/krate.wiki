@@ -1,7 +1,7 @@
 Transformers are functions that handle your apps processes by turning commands into results.
 Each command can yield any number of results depending on the use case.
 
-Transformers are defined in the `commands` block in the [[store DSL]] and are typically implemented as lambdas that take `Flowable<Command>` as its argument and returns a `Flowable<Result>`.
+Transformers are defined in the `commands` block in the [[Store DSL]] and are typically implemented as lambdas that take `Flowable<Command>` as its argument and returns a `Flowable<Result>`.
 
 There are a few functions available for defining transformers: `transformAll` will get all commands and leaves it up to the implementer to sort out which type of command it is, while `transform` takes a type argument and automatically filters and casts commands to the specified type. There are also two "state aware" versions named `transformAllWithState` and `transformWithState` which come with a second argument `getState` which can be invoked to access the current state of the store at any time.
 
