@@ -6,7 +6,7 @@ Transformers are defined in the `commands` block in the [[Store DSL]] and are ty
 There are a few functions available for defining transformers: `transformAll` will get all [[commands]] and leaves it up to the implementer to sort out which type of command it is, while `transform` takes a type argument and automatically filters and casts [[commands]] to the specified type. There are also two "state aware" versions named `transformAllWithState` and `transformWithState` which come with a second argument `getState` which can be invoked to access the current state of the store at any time.
 
 ## Examples
-Here are some examples of different use cases and what their transformers could look like.
+Here are some examples of different use cases and what their transformers could look like:
 
 ### Enable a setting
 The first example demonstrates how a setting can be enabled from a command.
