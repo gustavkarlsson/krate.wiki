@@ -1,7 +1,7 @@
 A result is an object that represents the outcome of a command
-and contains just enough data necessary to modify the [[state]] to represent this.
+and contains just enough data necessary to modify the state to represent this.
 
-[[Commands]] can produce multiple different results and each one should be modeled as its own class.
+Commands can produce multiple different results and each one should be modeled as its own class.
 However, they must all inherit from a single parent class.
 It can therefore be a good idea to make this parent class a sealed class.
 
