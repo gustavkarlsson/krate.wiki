@@ -5,7 +5,7 @@ Apps can support multiple commands and each one should be modeled as its own cla
 However, they must all inherit from a single parent class.
 It can therefore be a good idea to make this parent class a sealed class.
 
-The concrete command classes should be simple data classes and should not contain any functions.
+The concrete command classes should be simple data classes.
 
 ## Examples
 
