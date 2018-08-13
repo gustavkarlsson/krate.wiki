@@ -5,7 +5,7 @@ Commands can produce multiple different results and each one should be modeled a
 However, they must all inherit from a single parent class.
 It can therefore be a good idea to make this parent class a sealed class.
 
-The concrete result classes should be simple data classes and should not contain any functions.
+The concrete result classes should be simple data classes.
 
 ## Examples
 
