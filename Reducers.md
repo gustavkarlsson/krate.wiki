@@ -17,7 +17,7 @@ results {
     }
 }
 ```
-Since `state` is a data class, we can use `copy` to easily create a new [[state]] with all properties intact except for the one we want to change.
+Since `state` is a data class, we can use `copy` to easily create a new state with all properties intact except for the one we want to change.
 
 ### Logging out a user
 ```kotlin
@@ -41,4 +41,4 @@ results {
     }
 }
 ```
-Here, we go one level deeper to "change" the user. Since the user property can technically be null, an exception can be thrown. A "safer" alternative to this approach would be to ignore null users and just return the old [[state]] in those situations (just don't forget to log the error!).
+Here, we go one level deeper to "change" the user. Since the user property can technically be null, an exception can be thrown. A "safer" alternative to this approach would be to ignore null users and just return the old state in those situations (just don't forget to log the error!).
