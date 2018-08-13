@@ -1,5 +1,5 @@
-Transformers are functions that handle your apps processes by turning [[commands]] into [[results]].
-Each command can yield any number of [[results]] depending on the use case.
+Transformers are functions that handle your apps processes by turning commands into results.
+Each command can yield any number of results depending on the use case.
 
 Transformers are defined in the `commands` block in the [[Store DSL]] and are typically implemented as lambdas that take `Flowable<Command>` as its argument and returns a `Flowable<Result>`.
 
