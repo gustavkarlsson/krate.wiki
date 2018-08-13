@@ -5,7 +5,7 @@ Reducers are defined in the `results` block in the [[Store DSL]] and can be adde
 The recommended approach is using `reduce`, as this keeps the reducers small and testable. However, for small apps, a single reducer can use a `when` block to ensure that all possible [[results]] are considered (they must be defined as sealed classes for this to work). The obvious drawback is of course that this single function gets a lot of responsibility and becomes increasingly difficult to maintain and test.
 
 ## Examples
-Here are some examples of different use cases and what their reducers could look like.
+Here are some examples of different use cases and what their reducers could look like:
 
 ### Adding loaded tweets to a list
 ```kotlin
