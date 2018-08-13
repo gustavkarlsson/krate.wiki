@@ -1,4 +1,4 @@
-To set Krate up, you need to build a [[Store]]. This is done using the store DSL and it looks like this:
+To set Krate up, you need to build a [[Store]]. This is done using the Store DSL and it looks like this:
 
 ```kotlin
 val store = buildStore<State, Command, Result> {
