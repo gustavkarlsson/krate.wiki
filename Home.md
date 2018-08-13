@@ -1,8 +1,8 @@
 Krate is a reactive state management library for Kotlin and RxJava.
 The goal of the project is to help developers to build reactive applications using best practices.
 
-It does this by setting up a cyclic data flow where commands (events) are sent in on one end,
-and a continuous stream of of state updates can be observed on the other end.
+It does this by setting up a cyclic data flow where [[commands]] are sent in on one end,
+and a continuous stream of of [[state]] updates can be observed on the other end.
 
 [[/images/component-flow.png|Component flow]]
 
@@ -46,6 +46,6 @@ Interceptors can be used to change the behavior of the store at different points
 
 The store is where everything comes together. The store takes commands as input
 and outputs an observable stream of states.
-It's created using a builder DSL with an initial state and a set of transformers and reducers.
+It's created using the [[store DSL]] with an initial state and a set of transformers and reducers.
 It then takes care of routing incoming commands to transformers, results to reducers,
 and state updates to its subscribers.
