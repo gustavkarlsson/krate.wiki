@@ -1,4 +1,4 @@
-Reducers maintain the state of the app by monitoring results and turning them into new states. Since reducers always run in a predictable sequence, application state can always be kept "under control".
+Reducers maintain the state of the app by monitoring [[results]] and turning them into new [[state]]s. Since reducers always run in a predictable sequence, application state can always be kept "under control".
 
 Reducers are defined in the `results` block in the [[Store DSL]] and can be added using two functions: `reduceAll` will get all results and leaves it up to the implementer to figure out what to do with them, while `reduce` takes a type parameter that automatically filters and casts results to the specified type.
 
