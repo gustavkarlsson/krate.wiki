@@ -6,7 +6,7 @@ Watchers are functions that can read elements from the stream without modifying 
 Typical use cases include logging and analytics.
 
 ## Examples
-Here are a few examples of interceptors.
+Here are a few examples of interceptors:
 
 ### Prevent identical subsequent states
 ```kotlin
