@@ -7,5 +7,5 @@
   * [[Reducers]]
   * [[Interceptors]]
   * [[Store]]
-* [[The store DSL]]
+* [[Store DSL]]
 * [[A simple example]]
