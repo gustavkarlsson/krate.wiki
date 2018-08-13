@@ -1,4 +1,4 @@
-The store is a container that holds the current [[state]] and all business logic used to produce it.
+The store is a container that holds the current state and all business logic used to produce it.
 
 The store can be instructed to do things by issuing [[commands]] to it.
 The commands will run through [[transformers]] to produce [[results]].
