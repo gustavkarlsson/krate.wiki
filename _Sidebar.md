@@ -8,4 +8,4 @@
   * [[Interceptors]]
   * [[Store]]
 * [[Store DSL]]
-* [[A simple example]]
+* [[Simple example]]
