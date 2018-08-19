@@ -1,4 +1,4 @@
-A result is an object that represents the outcome of a [[command]]
+A result is an object that represents the outcome of a command
 and contains just enough data necessary to modify the state to represent this.
 
 Commands can produce multiple different results and each one should be modeled as its own class.
