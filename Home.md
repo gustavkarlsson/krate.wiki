@@ -46,5 +46,5 @@ Interceptors can be used to change the behavior of the store at different points
 The store is where everything comes together. The store takes commands as input
 and outputs an observable stream of states.
 It's created using the [[Store DSL]] with an initial state and a set of transformers and a reducer.
-It then takes care of routing incoming commands to transformers, results to reducers,
+It then takes care of routing incoming commands to transformers, results to the reducer,
 and state updates to its subscribers.
