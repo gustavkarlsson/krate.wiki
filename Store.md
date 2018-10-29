@@ -2,7 +2,7 @@ The store is a container that holds the current state and all business logic use
 
 The store can be instructed to do things by issuing [[commands]] to it.
 The commands will run through [[transformers]] to produce [[results]].
-Finally results are run through [[reducer]] to produce a stream of [[state]]s.
+Finally results are run through a [[reducer]] to produce a stream of [[state]]s.
 
 This stream of states can be observed to render the application.
 
