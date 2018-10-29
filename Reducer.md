@@ -11,11 +11,14 @@ results {
     // ...
     reduce { state, result ->
         when (result) {
+            Result.LoadingTweets -> {
+                state.copy(isLoadingTweets = true)
+            }
             Result.LoadedTweets -> {
                 val allTweets = state.tweets + result.tweets
-                state.copy(tweets = allTweets)
+                state.copy(tweets = allTweets, isLoadingTweets = false)
             }
-            else -> state
+            // Exhaustively handle all results
         }
     }
 }
