@@ -4,7 +4,7 @@
   * [[Commands]]
   * [[Results]]
   * [[Transformers]]
-  * [[Reducers]]
+  * [[Reducer]]
   * [[Interceptors]]
   * [[Store]]
 * [[Store DSL]]
