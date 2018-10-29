@@ -33,10 +33,9 @@ A transformer is a function that takes commands and turns them into results.
 For example: A transformer in a twitter client might take `PostTweet` commands, turn them into API calls,
 and then return the outcome as a `PostedTweet` or `TweetError` result.
 
-### [[Reducers]]
+### [[Reducer]]
 
 A reducer is a function that takes the current state and some result, and generates a new state from that.
-Reducers run sequentially to guarantee that the state is updated in a predictable manner.
 
 ### [[Interceptors]]
 
@@ -46,6 +45,6 @@ Interceptors can be used to change the behavior of the store at different points
 
 The store is where everything comes together. The store takes commands as input
 and outputs an observable stream of states.
-It's created using the [[Store DSL]] with an initial state and a set of transformers and reducers.
+It's created using the [[Store DSL]] with an initial state and a set of transformers and a reducer.
 It then takes care of routing incoming commands to transformers, results to reducers,
 and state updates to its subscribers.
