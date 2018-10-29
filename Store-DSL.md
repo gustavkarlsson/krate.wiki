@@ -54,16 +54,13 @@ commands {
 At least one transformer is required for the store to function.
 
 ## Results
-The `results` block primarily for defining [[reducers]].
+The `results` block primarily for defining the [[reducer]].
 Just like for [[commands]], there are a number of convenience functions available to do so.
 These are all function that can be called in the block:
 
 ```kotlin
 results {
-    reduce<SubResult> { state, result ->
-        // return State
-    }
-    reduceAll { state, result ->
+    reduce { state, result ->
         // return State
     }
     intercept { results ->
@@ -78,7 +75,7 @@ results {
 }
 ```
 
-At least one reducer is required for the store to function.
+The reducer is required for the store to function.
 
 ## States
 The `states` block handles everything regarding the [[state]],
